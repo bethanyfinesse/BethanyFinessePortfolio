@@ -23,7 +23,9 @@ export default function Portfolio() {
     { id: 'about', label: 'About', icon: Users },
     { id: 'experience', label: 'Experience', icon: Briefcase },
     { id: 'projects', label: 'Projects', icon: Code },
+  { id: 'design', label: 'Designs', icon: Code },
     { id: 'achievements', label: 'Achievements', icon: Award },
+    { id: 'community', label: 'Community', icon: Users },
     { id: 'education', label: 'Education', icon: GraduationCap },
   ];
 
@@ -59,6 +61,64 @@ export default function Portfolio() {
     }
   ];
 
+  const designProjects = [
+    {
+      name: 'Heritage Church Branding',
+  period: 'Projects',
+      description: 'Branding and promotional design for a community church — delivered logo, poster templates, and social media assets. Related visual explorations are available under Figma Experiments.',
+      tools: ['Photoshop'],
+      images: ['youtube-mockup-1.jpg', 'youtube-mockup-2.jpg']
+    },
+    {
+      name: 'Figma Experiments',
+      period: 'Personal Projects',
+      description: "Small UI/visual experiments played around with in Figma — layouts, hero treatments, and typography studies.",
+      tools: ['Figma', 'Prototyping', 'Photoshop'],
+      images: ['peaches-mockup.jpg', 'clothing-website-mockup.jpg']
+    }
+  ];
+
+  // Small component to render a design project with an image carousel
+  function DesignCard({ project }) {
+    const imgs = project.images || (project.image ? [project.image] : []);
+    const [i, setI] = useState(0);
+    if (!imgs.length) {
+      return (
+        <div className="card hover-card design-card">
+          <h3 className="card-title-large">{project.name}</h3>
+        </div>
+      );
+    }
+
+    const prev = (e) => { e.stopPropagation(); setI((i - 1 + imgs.length) % imgs.length); };
+    const next = (e) => { e.stopPropagation(); setI((i + 1) % imgs.length); };
+
+    return (
+      <div className="card hover-card design-card">
+        <div className="carousel">
+          <img src={`/images/${imgs[i]}`} alt={`${project.name} ${i+1}`} className="design-thumb" />
+          {imgs.length > 1 && (
+            <>
+              <button className="carousel-btn left" onClick={prev} aria-label="Previous image">‹</button>
+              <button className="carousel-btn right" onClick={next} aria-label="Next image">›</button>
+              <div className="carousel-dots">
+                {imgs.map((_, idx) => (
+                  <button key={idx} className={`carousel-dot ${idx === i ? 'active' : ''}`} onClick={(e) => { e.stopPropagation(); setI(idx); }} aria-label={`Show image ${idx+1}`}></button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        <h3 className="card-title-large">{project.name}</h3>
+        <p className="card-subtitle">{project.period}</p>
+        <p className="card-description">{project.description}</p>
+        <div className="tags">
+          {project.tools.map(tool => <span key={tool} className="tag">{tool}</span>)}
+        </div>
+      </div>
+    );
+  }
+
   const achievements = [
     { title: 'Dean\'s List', category: 'Academic', years: '2022-2024' },
     { title: 'Winner - Collin College Mini Hackathon', category: 'Hackathon', years: 'Spring 2024' },
@@ -88,7 +148,7 @@ export default function Portfolio() {
             I'm<br/>Bethany Finesse<span className="accent">*</span>
           </h1>
 
-          <p className="hero-subtitle">Computer Science Student</p>
+          <p className="hero-subtitle">An aspiring UI/UX Designer & Frontend Developer studying Computer Science at UNT</p>
 
           
 
@@ -155,21 +215,7 @@ export default function Portfolio() {
               ))}
             </div>
 
-            {/* Community Involvement */}
-            <div className="card">
-              <h3 className="section-title-small">Community Involvement</h3>
-              <div className="community-list">
-                {community.map((item, idx) => (
-                  <div key={idx} className="community-item">
-                    <div>
-                      <h4 className="item-title">{item.role}</h4>
-                      <p className="item-subtitle">{item.org}</p>
-                    </div>
-                    <span className="item-period">{item.period || item.hours}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            {/* Community Involvement (moved to its own section) */}
           </div>
         )}
 
@@ -227,6 +273,18 @@ export default function Portfolio() {
           </div>
         )}
 
+        {/* Design Section */}
+        {activeSection === 'design' && (
+          <div id="design" className="section animate-fadeIn">
+            <h2 className="section-title">Designs</h2>
+            <div className="projects-grid">
+                {designProjects.map((d, idx) => (
+                  <DesignCard key={idx} project={d} />
+                ))}
+            </div>
+          </div>
+        )}
+
         {/* Achievements Section */}
         {activeSection === 'achievements' && (
           <div id="achievements" className="section animate-fadeIn">
@@ -247,6 +305,26 @@ export default function Portfolio() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* Community Section */}
+        {activeSection === 'community' && (
+          <div id="community" className="section animate-fadeIn">
+            <h2 className="section-title">Community Involvement</h2>
+            <div className="card">
+              <div className="community-list">
+                {community.map((item, idx) => (
+                  <div key={idx} className="community-item">
+                    <div>
+                      <h4 className="item-title">{item.role}</h4>
+                      <p className="item-subtitle">{item.org}</p>
+                    </div>
+                    <span className="item-period">{item.period || item.hours}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}

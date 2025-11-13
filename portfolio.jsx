@@ -8,7 +8,9 @@ export default function Portfolio() {
     { id: 'about', label: 'About', icon: Users },
     { id: 'experience', label: 'Experience', icon: Briefcase },
     { id: 'projects', label: 'Projects', icon: Code },
+  { id: 'design', label: 'Designs', icon: Code },
     { id: 'achievements', label: 'Achievements', icon: Award },
+    { id: 'community', label: 'Community', icon: Users },
     { id: 'education', label: 'Education', icon: GraduationCap },
   ];
 
@@ -49,6 +51,68 @@ export default function Portfolio() {
       impact: 'Used by 3 campus organizations'
     }
   ];
+
+  const designProjects = [
+    {
+      name: 'Church Branding',
+  period: 'Projects',
+      description: 'Brand identity and promotional assets for a community church, including logos, posters, and social templates. Related visual explorations are available under Figma Experiments.',
+      tools: ['Photoshop'],
+      images: ['youtube-mockup-1.jpg', 'youtube-mockup-2.jpg']
+    },
+    {
+      name: 'Figma Experiments',
+      period: 'Personal Projects',
+      description: "Small UI/visual experiments played around with in Figma — layouts, hero treatments, and typography studies.",
+      tools: ['Figma', 'Prototyping', 'Photoshop'],
+      images: ['peaches-mockup.jpg', 'clothing-website-mockup.jpg']
+    }
+  ];
+
+  function DesignCard({ project }) {
+    const imgs = project.images || (project.image ? [project.image] : []);
+    const [i, setI] = useState(0);
+
+    if (!imgs.length) {
+      return (
+        <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm hover:shadow-md transition-all design-card">
+          <h3 className="text-2xl font-bold text-black mb-3">{project.name}</h3>
+        </div>
+      );
+    }
+
+    const prev = (e) => { e.stopPropagation(); setI((i - 1 + imgs.length) % imgs.length); };
+    const next = (e) => { e.stopPropagation(); setI((i + 1) % imgs.length); };
+
+    return (
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-all design-card">
+        <div className="carousel">
+          <img src={`/images/${imgs[i]}`} alt={`${project.name} ${i+1}`} className="design-thumb" />
+          {imgs.length > 1 && (
+            <>
+              <button className="carousel-btn left" onClick={prev} aria-label="Previous image">‹</button>
+              <button className="carousel-btn right" onClick={next} aria-label="Next image">›</button>
+              <div className="carousel-dots">
+                {imgs.map((_, idx) => (
+                  <button key={idx} className={`carousel-dot ${idx === i ? 'active' : ''}`} onClick={(e) => { e.stopPropagation(); setI(idx); }} aria-label={`Show image ${idx+1}`}></button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        <div className="p-4">
+          <h3 className="text-2xl font-bold text-black mb-1">{project.name}</h3>
+          <p className="text-gray-500 mb-2">{project.period}</p>
+          <p className="text-gray-700 mb-4" style={{display: 'none'}}>{project.description}</p>
+          <div className="flex flex-wrap gap-2">
+            {project.tools.map(tool => (
+              <span key={tool} className="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">{tool}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const achievements = [
     { title: '1st Place - Stanford TreeHacks 2024', category: 'Hackathon' },
@@ -235,6 +299,18 @@ export default function Portfolio() {
                     </div>
                   )}
                 </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Design Section */}
+        {activeSection === 'design' && (
+          <div className="space-y-6 animate-fadeIn">
+            <h2 className="text-4xl font-black mb-8 text-black">Design Projects</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              {designProjects.map((d, idx) => (
+                <DesignCard key={idx} project={d} />
               ))}
             </div>
           </div>

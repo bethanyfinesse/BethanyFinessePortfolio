@@ -24,31 +24,6 @@
   text-align: left;
 }
 
-.hero-photo {
-  margin-left: 32px;
-  display: none; /* hidden on small screens */
-  align-self: center;
-}
-
-.hero-photo-img {
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 14px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-  border: 6px solid #fff;
-}
-
-@media (min-width: 980px) {
-  .hero-section {
-    justify-content: space-between;
-  }
-
-  .hero-photo {
-    display: block;
-  }
-}
-
 .hero-greeting {
   font-size: 1rem;
   color: #4b5563;
@@ -286,6 +261,100 @@
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 24px;
 }
+
+/* Design thumbnails */
+.design-thumb {
+  width: 100%;
+  height: 320px; /* larger, makes image the focus */
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+  display: block;
+  margin-bottom: 0;
+}
+
+/* Design-focused card layout */
+.design-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.design-card .card-title-large,
+.design-card .card-subtitle,
+.design-card .card-description,
+.design-card .tags {
+  padding: 12px 16px;
+}
+
+.design-card .card-title-large {
+  font-size: 1.125rem;
+  margin: 0 0 6px 0;
+}
+
+.design-card .card-subtitle {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+}
+
+/* Hide long descriptions to keep image focus; reveal on hover */
+.design-card .card-description {
+  display: none;
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+.design-card:hover .card-description {
+  display: block;
+}
+
+.design-card .tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+}
+
+/* Carousel controls */
+.carousel {
+  position: relative;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.carousel-btn.left { left: 12px; }
+.carousel-btn.right { right: 12px; }
+.carousel-dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px;
+  display: flex;
+  gap: 8px;
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.6);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.carousel-dot.active { background: #fff; }
 
 .achievements-grid {
   display: grid;
