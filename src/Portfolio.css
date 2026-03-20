@@ -235,6 +235,32 @@
   border: 1px solid #e5e7eb;
 }
 
+/* GitHub button / link styles used on project cards */
+.github-btn, .button-outline, .btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #111827;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.12s ease-in-out;
+}
+.github-btn svg {
+  display: block;
+}
+.github-btn:hover, .button-outline:hover, .btn-link:hover {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+.github-btn:active {
+  transform: translateY(1px);
+}
+
 /* Card Headers */
 .card-header {
   display: flex;

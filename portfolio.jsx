@@ -33,22 +33,24 @@ export default function Portfolio() {
 
   const projects = [
     {
-      name: 'AI-Powered Design Tool',
-      description: 'Built a generative AI tool for creating graphic design templates',
-      tech: ['React', 'TensorFlow', 'Node.js'],
-      award: 'Winner - Stanford TreeHacks 2024'
+      name: 'Tip Calculator',
+      description: 'Responsive web app to calculate tips and split bills with input validation and live updates.',
+      tech: ['HTML', 'CSS', 'JavaScript'],
+      link: 'https://github.com/bethanyfinesse/Tip-Calculator'
     },
     {
-      name: 'Community Learning Platform',
-      description: 'Educational platform connecting students with mentors',
-      tech: ['Next.js', 'PostgreSQL', 'AWS'],
-      award: 'Best Social Impact - Cal Hacks 2023'
+      name: 'BridgeMind',
+      description: 'Mobile app (React Native + Expo) connecting international students with culturally aware therapists and peers. Includes onboarding and matching features.',
+      tech: ['React Native', 'CSS', 'Expo'],
+      award: '1st Place Hackathon Project',
+      link: 'https://github.com/bethanyfinesse/bridgemindapp'
     },
     {
-      name: 'Design System Library',
-      description: 'Comprehensive design system with 50+ reusable components',
-      tech: ['Figma', 'React', 'Storybook'],
-      impact: 'Used by 3 campus organizations'
+      name: "Earthy's Bad Choices",
+      description: 'TypeScript sustainability simulation showing real-time impact of user choices. Built during a 4-hour hackathon.',
+      tech: ['TypeScript', 'JavaScript', 'CSS'],
+      award: '1st Place Hackathon Project',
+      link: 'https://github.com/MothCreates/earthy'
     }
   ];
 
@@ -283,21 +285,34 @@ export default function Portfolio() {
             <div className="grid md:grid-cols-2 gap-6">
               {projects.map((project, idx) => (
                 <div key={idx} className="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm hover:shadow-md transition-all">
-                  <h3 className="text-2xl font-bold text-black mb-3">{project.name}</h3>
-                  <p className="text-gray-700 mb-4">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map(tech => (
-                      <span key={tech} className="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  {(project.award || project.impact) && (
-                    <div className="flex items-center gap-2 text-blue-600 font-medium">
-                      <Award size={18} />
-                      <span className="text-sm">{project.award || project.impact}</span>
+                  <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: 12}}>
+                    <div>
+                      <h3 className="text-2xl font-bold text-black mb-3">{project.name}</h3>
+                      <p className="text-gray-700 mb-4">{project.description}</p>
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {project.tech.map(tech => (
+                          <span key={tech} className="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      {(project.award || project.impact) && (
+                        <div className="flex items-center gap-2 text-blue-600 font-medium">
+                          <Award size={18} />
+                          <span className="text-sm">{project.award || project.impact}</span>
+                        </div>
+                      )}
                     </div>
-                  )}
+
+                    {project.link && (
+                      <div style={{marginLeft: 'auto'}}>
+                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="github-btn">
+                          <Github size={16} />
+                          <span>View on GitHub</span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

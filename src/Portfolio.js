@@ -49,15 +49,23 @@ export default function Portfolio() {
   const projects = [
     {
       name: 'Tip Calculator',
-      period: 'Aug 2023 - May 2025',
-      description: 'Responsive web app that calculates tip amounts and splits bills dynamically. Implemented input validation and real-time DOM updates to improve UX.',
-      tech: ['HTML', 'CSS', 'JavaScript']
+      description: 'Responsive web app to calculate tips and split bills with input validation and live updates.',
+      tech: ['HTML', 'CSS', 'JavaScript'],
+      link: 'https://github.com/bethanyfinesse/Tip-Calculator'
     },
     {
-      name: 'Calorie Cops',
-      period: 'In Progress',
-      description: 'Designing a gamified calorie tracking and fitness web app with goal setting, progress tracking, and planned nutrition API integrations.',
-      tech: ['HTML', 'CSS', 'JavaScript']
+      name: 'BridgeMind',
+      description: 'Mobile app (React Native + Expo) connecting international students with culturally aware therapists and peers. Includes onboarding and matching features.',
+      tech: ['React Native', 'CSS', 'Expo'],
+      award: '1st Place Hackathon Project',
+      link: 'https://github.com/bethanyfinesse/bridgemindapp'
+    },
+    {
+      name: "Earthy's Bad Choices",
+      description: 'TypeScript sustainability simulation showing real-time impact of user choices. Built during a 4-hour hackathon.',
+      tech: ['TypeScript', 'JavaScript', 'CSS'],
+      award: '1st Place Hackathon Project',
+      link: 'https://github.com/MothCreates/earthy'
     }
   ];
 
@@ -252,21 +260,34 @@ export default function Portfolio() {
             <div className="projects-grid">
               {projects.map((project, idx) => (
                 <div key={idx} className="card hover-card">
-                  <h3 className="card-title-large">{project.name}</h3>
-                  <p className="card-description">{project.description}</p>
-                  <div className="tags">
-                    {project.tech.map(tech => (
-                      <span key={tech} className="tag">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  {(project.award || project.impact) && (
-                    <div className="award-badge">
-                      <Award size={18} />
-                      <span>{project.award || project.impact}</span>
+                  <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: 12}}>
+                    <div>
+                      <h3 className="card-title-large">{project.name}</h3>
+                      <p className="card-description">{project.description}</p>
+                      <div className="tags">
+                        {project.tech.map(tech => (
+                          <span key={tech} className="tag">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      {(project.award || project.impact) && (
+                        <div className="award-badge">
+                          <Award size={18} />
+                          <span>{project.award || project.impact}</span>
+                        </div>
+                      )}
                     </div>
-                  )}
+
+                    {project.link && (
+                      <div style={{marginLeft: 'auto'}}>
+                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="github-btn">
+                          <Github size={16} />
+                          <span>View on GitHub</span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
