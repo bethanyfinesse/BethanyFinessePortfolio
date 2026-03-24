@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/BethanyFinessePortfolio/static/css/main.15809402.css",
+    "main.js": "/BethanyFinessePortfolio/static/js/main.bea7fff9.js",
+    "index.html": "/BethanyFinessePortfolio/index.html",
+    "main.15809402.css.map": "/BethanyFinessePortfolio/static/css/main.15809402.css.map",
+    "main.bea7fff9.js.map": "/BethanyFinessePortfolio/static/js/main.bea7fff9.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.15809402.css",
+    "static/js/main.bea7fff9.js"
+  ]
+}
